@@ -215,7 +215,8 @@ svg { display: block; }
 }
 .tabbar.hide { transform: translate(-50%, calc(100% + 2px)); }
 .tab {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   height: var(--tab);
   display: flex;
   flex-direction: column;
@@ -229,6 +230,8 @@ svg { display: block; }
   letter-spacing: .1px;
 }
 .tab svg { width: 19px; height: 19px; }
+.tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[dir="ltr"] .tab { font-size: 9.5px; letter-spacing: 0; }
 .tab.on { color: var(--acc); }
 .tab.on::before {
   content: '';
